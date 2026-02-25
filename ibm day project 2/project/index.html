@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>KaamWala – Book Skilled Workers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #007BFF;
+    --blue-dark: #0056b3;
+    --blue-light: #e8f2ff;
+    --orange: #FF6B2B;
+    --green: #22C55E;
+    --red: #EF4444;
+    --grey: #F8F9FA;
+    --grey2: #E9ECEF;
+    --grey3: #6C757D;
+    --dark: #1a1a2e;
+    --white: #ffffff;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(0,123,255,0.10);
+    --shadow-card: 0 2px 16px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif;
+    background: var(--grey);
+    color: var(--dark);
+    min-height: 100vh;
+    font-size: 16px;
+  }
+  body.hi { font-family: 'Noto Sans Devanagari', 'Baloo 2', sans-serif; }
+
+  /* ── NAVBAR ── */
+  nav {
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 1.4rem; font-weight: 800; color: var(--blue); letter-spacing: -0.5px; }
+  .logo span { color: var(--orange); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .lang-toggle {
+    background: var(--blue-light); border: 2px solid var(--blue);
+    border-radius: 24px; padding: 4px 6px; display: flex; gap: 4px; cursor: pointer;
+  }
+  .lang-btn {
+    padding: 4px 10px; border-radius: 18px; border: none; background: transparent;
+    font-weight: 700; font-size: 0.85rem; cursor: pointer; color: var(--blue); transition: all 0.2s;
+  }
+  .lang-btn.active { background: var(--blue); color: white; }
+  .nav-cta {
+    background: var(--orange); color: white; border: none; border-radius: 24px;
+    padding: 8px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    font-family: inherit; white-space: nowrap;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #007BFF 0%, #0056b3 60%, #003d80 100%);
+    color: white; padding: 36px 20px 48px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 { font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+  .hero p { font-size: 1rem; opacity: 0.9; margin-bottom: 24px; }
+  .hero-search {
+    background: white; border-radius: var(--radius); padding: 12px;
+    display: flex; flex-direction: column; gap: 10px; max-width: 480px; margin: 0 auto;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .search-row { display: flex; gap: 8px; }
+  .search-row select, .search-row input {
+    flex: 1; border: 2px solid var(--grey2); border-radius: 10px;
+    padding: 12px 14px; font-size: 1rem; font-family: inherit; color: var(--dark);
+    background: var(--grey); outline: none; transition: border 0.2s;
+  }
+  .search-row select:focus, .search-row input:focus { border-color: var(--blue); }
+  .search-btn {
+    width: 100%; background: var(--orange); color: white; border: none; border-radius: 10px;
+    padding: 14px; font-size: 1.1rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: transform 0.1s, background 0.2s;
+  }
+  .search-btn:active { transform: scale(0.97); }
+
+  /* ── SECTION ── */
+  section { padding: 28px 16px; }
+  .section-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 16px; color: var(--dark); }
+  .section-title span { color: var(--blue); }
+
+  /* ── CATEGORIES ── */
+  .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cat-card {
+    background: white; border-radius: 14px; padding: 16px 8px; text-align: center;
+    cursor: pointer; border: 2px solid transparent; transition: all 0.2s;
+    box-shadow: var(--shadow-card);
+  }
+  .cat-card:active, .cat-card.active { border-color: var(--blue); background: var(--blue-light); }
+  .cat-icon { font-size: 2rem; margin-bottom: 6px; display: block; }
+  .cat-label { font-size: 0.72rem; font-weight: 700; color: var(--dark); line-height: 1.2; }
+
+  /* ── FILTERS ── */
+  .filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    background: white; border: 2px solid var(--grey2); border-radius: 24px;
+    padding: 7px 14px; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+    cursor: pointer; font-family: inherit; color: var(--grey3); transition: all 0.2s;
+  }
+  .filter-chip.active { background: var(--blue); color: white; border-color: var(--blue); }
+
+  /* ── WORKER CARDS ── */
+  .workers-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+  .worker-card {
+    background: white; border-radius: var(--radius); padding: 16px;
+    box-shadow: var(--shadow-card); display: flex; gap: 14px; align-items: flex-start;
+    border: 2px solid transparent; transition: border 0.2s, transform 0.15s;
+    position: relative; overflow: hidden;
+  }
+  .worker-card:active { transform: scale(0.99); border-color: var(--blue); }
+  .worker-avatar {
+    width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
+    background: var(--blue-light); display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; flex-shrink: 0; position: relative;
+  }
+  .status-dot {
+    width: 13px; height: 13px; border-radius: 50%; border: 2px solid white;
+    position: absolute; bottom: 2px; right: 2px;
+  }
+  .status-dot.available { background: var(--green); }
+  .status-dot.busy { background: var(--red); }
+  .worker-info { flex: 1; min-width: 0; }
+  .worker-name { font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-bottom: 2px; }
+  .worker-service { font-size: 0.85rem; color: var(--blue); font-weight: 600; margin-bottom: 4px; }
+  .worker-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .stars { color: #F59E0B; font-size: 0.9rem; letter-spacing: 1px; }
+  .rating-val { font-size: 0.85rem; font-weight: 700; color: var(--dark); }
+  .location-tag { font-size: 0.8rem; color: var(--grey3); display: flex; align-items: center; gap: 3px; }
+  .worker-price { font-size: 0.85rem; font-weight: 700; color: var(--orange); margin-top: 4px; }
+  .worker-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-book {
+    flex: 1; background: var(--blue); color: white; border: none; border-radius: 10px;
+    padding: 10px; font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: background 0.2s;
+  }
+  .btn-book:disabled { background: var(--grey3); cursor: not-allowed; }
+  .btn-wa {
+    background: #25D366; color: white; border: none; border-radius: 10px;
+    padding: 10px 14px; font-size: 1.1rem; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-call {
+    background: var(--blue-light); color: var(--blue); border: 2px solid var(--blue);
+    border-radius: 10px; padding: 10px 14px; font-size: 1.1rem; cursor: pointer;
+  }
+  .status-badge {
+    position: absolute; top: 14px; right: 14px; font-size: 0.72rem; font-weight: 700;
+    padding: 3px 9px; border-radius: 12px;
+  }
+  .status-badge.available { background: #dcfce7; color: #16a34a; }
+  .status-badge.busy { background: #fee2e2; color: #dc2626; }
+
+  /* ── MODAL / BOOKING ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 200; align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 24px 24px 0 0; padding: 24px 20px 32px;
+    width: 100%; max-width: 540px; animation: slideUp 0.3s ease;
+    max-height: 90vh; overflow-y: auto;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-handle { width: 40px; height: 4px; background: var(--grey2); border-radius: 4px; margin: 0 auto 16px; }
+  .modal h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+  .modal .subtitle { color: var(--grey3); font-size: 0.9rem; margin-bottom: 20px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; color: var(--dark); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; border: 2px solid var(--grey2); border-radius: 10px;
+    padding: 12px 14px; font-size: 1rem; font-family: inherit; color: var(--dark);
+    outline: none; transition: border 0.2s; background: var(--grey);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); background: white; }
+  .form-group textarea { height: 80px; resize: none; }
+  .btn-submit {
+    width: 100%; background: var(--blue); color: white; border: none; border-radius: 12px;
+    padding: 16px; font-size: 1.1rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    margin-top: 8px; transition: background 0.2s;
+  }
+  .btn-close {
+    width: 100%; background: var(--grey2); color: var(--grey3); border: none; border-radius: 12px;
+    padding: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    margin-top: 8px;
+  }
+
+  /* ── SUCCESS ── */
+  .success-box { text-align: center; padding: 20px 0; }
+  .success-icon { font-size: 4rem; margin-bottom: 12px; }
+  .success-box h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; color: var(--green); }
+  .success-box p { color: var(--grey3); font-size: 0.95rem; line-height: 1.5; }
+  .wa-btn-big {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #25D366; color: white; border: none; border-radius: 12px;
+    padding: 16px; font-size: 1.1rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    width: 100%; margin-top: 20px; text-decoration: none;
+  }
+
+  /* ── REGISTER SECTION ── */
+  .register-banner {
+    background: linear-gradient(135deg, #FF6B2B, #e55a1c);
+    border-radius: var(--radius); padding: 24px 20px; margin: 0 16px 24px; color: white;
+    text-align: center; box-shadow: 0 8px 24px rgba(255,107,43,0.3);
+  }
+  .register-banner h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+  .register-banner p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 16px; }
+  .btn-register {
+    background: white; color: var(--orange); border: none; border-radius: 10px;
+    padding: 12px 28px; font-size: 1rem; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+
+  /* ── STATS ── */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+  .stat-card {
+    background: white; border-radius: 14px; padding: 16px 10px; text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+  .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--blue); line-height: 1; }
+  .stat-label { font-size: 0.78rem; color: var(--grey3); font-weight: 600; margin-top: 4px; }
+
+  /* ── HOW IT WORKS ── */
+  .steps { display: flex; flex-direction: column; gap: 14px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; background: white; border-radius: 14px; padding: 16px; box-shadow: var(--shadow-card); }
+  .step-num { width: 36px; height: 36px; background: var(--blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; flex-shrink: 0; }
+  .step-text h4 { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+  .step-text p { font-size: 0.85rem; color: var(--grey3); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--dark); color: white; padding: 24px 20px; text-align: center; }
+  footer .logo { justify-content: center; margin-bottom: 8px; }
+  footer p { font-size: 0.85rem; opacity: 0.6; }
+
+  /* ── EMPTY STATE ── */
+  .empty { text-align: center; padding: 40px 20px; color: var(--grey3); }
+  .empty .empty-icon { font-size: 3.5rem; margin-bottom: 12px; }
+  .empty p { font-size: 1rem; font-weight: 600; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--dark); color: white; padding: 14px 24px; border-radius: 12px;
+    font-weight: 600; font-size: 0.95rem; z-index: 300; transition: transform 0.3s;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media(min-width:540px) {
+    .workers-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2.5rem; }
+    nav { padding: 0 32px; }
+    section { padding: 36px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">🔧 Kaam<span>Wala</span></div>
+  <div class="nav-right">
+    <div class="lang-toggle" onclick="toggleLang()">
+      <button class="lang-btn active" id="btn-en">EN</button>
+      <button class="lang-btn" id="btn-hi">हि</button>
+    </div>
+    <button class="nav-cta" onclick="openRegisterModal()" data-en="Join as Worker" data-hi="काम करें">Join as Worker</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1 data-en="Book Skilled Workers<br>Near You 🔧" data-hi="नजदीकी कारीगर<br>अभी बुक करें 🔧">Book Skilled Workers<br>Near You 🔧</h1>
+    <p data-en="Plumbers · Electricians · Carpenters & More" data-hi="प्लंबर · इलेक्ट्रीशियन · बढ़ई और अधिक">Plumbers · Electricians · Carpenters & More</p>
+    <div class="hero-search">
+      <div class="search-row">
+        <select id="loc-select" onchange="applyFilters()">
+          <option value="">📍 All Cities</option>
+          <option value="Indore">Indore</option>
+          <option value="Bhopal">Bhopal</option>
+          <option value="Jabalpur">Jabalpur</option>
+          <option value="Ujjain">Ujjain</option>
+          <option value="Gwalior">Gwalior</option>
+        </select>
+        <select id="service-select" onchange="applyFilters()">
+          <option value="">🔨 All Services</option>
+          <option value="Plumber">🚿 Plumber</option>
+          <option value="Electrician">⚡ Electrician</option>
+          <option value="Carpenter">🪚 Carpenter</option>
+          <option value="Painter">🎨 Painter</option>
+          <option value="Cleaner">🧹 Cleaner</option>
+          <option value="AC Repair">❄️ AC Repair</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="applyFilters()" data-en="🔍 Find Workers Now" data-hi="🔍 कारीगर खोजें">🔍 Find Workers Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section style="padding-bottom:0;">
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="stat-workers">120+</div><div class="stat-label" data-en="Workers" data-hi="कारीगर">Workers</div></div>
+    <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label" data-en="Cities" data-hi="शहर">Cities</div></div>
+    <div class="stat-card"><div class="stat-num">4.7★</div><div class="stat-label" data-en="Avg Rating" data-hi="औसत रेटिंग">Avg Rating</div></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section>
+  <div class="section-title" data-en="Browse by <span>Service</span>" data-hi="सेवा चुनें"></div>
+  <div class="categories" id="categories-grid"></div>
+</section>
+
+<!-- WORKERS -->
+<section style="padding-top:0;">
+  <div class="section-title">
+    <span id="workers-title" data-en="Available <span>Workers</span>" data-hi="उपलब्ध कारीगर">Available <span style="color:var(--blue)">Workers</span></span>
+  </div>
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-chip active" data-val="all" onclick="setAvailFilter(this,'all')" data-en="All" data-hi="सभी">All</button>
+    <button class="filter-chip" data-val="available" onclick="setAvailFilter(this,'available')" data-en="✅ Available Now" data-hi="✅ अभी उपलब्ध">✅ Available Now</button>
+    <button class="filter-chip" data-val="top" onclick="setAvailFilter(this,'top')" data-en="⭐ Top Rated" data-hi="⭐ टॉप रेटेड">⭐ Top Rated</button>
+    <button class="filter-chip" data-val="low" onclick="setAvailFilter(this,'low')" data-en="💰 Low Price" data-hi="💰 कम दाम">💰 Low Price</button>
+  </div>
+  <div class="workers-grid" id="workers-grid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:white; padding:28px 20px;">
+  <div class="section-title" data-en="How It <span>Works</span>" data-hi="कैसे काम करता है"></div>
+  <div class="steps" id="steps-list"></div>
+</section>
+
+<!-- REGISTER BANNER -->
+<div class="register-banner">
+  <h3 data-en="👷 Are You a Worker?" data-hi="👷 क्या आप कारीगर हैं?">👷 Are You a Worker?</h3>
+  <p data-en="Register now and get bookings directly on WhatsApp. Free forever." data-hi="अभी रजिस्टर करें और व्हाट्सएप पर बुकिंग पाएं। बिल्कुल मुफ्त।">Register now and get bookings directly on WhatsApp. Free forever.</p>
+  <button class="btn-register" onclick="openRegisterModal()" data-en="🚀 Register Now — Free" data-hi="🚀 अभी रजिस्टर करें — मुफ्त">🚀 Register Now — Free</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">🔧 Kaam<span>Wala</span></div>
+  <p data-en="Connecting laborers with opportunities · Built for Bharat 🇮🇳" data-hi="कारीगरों को रोजगार से जोड़ना · भारत के लिए">Connecting laborers with opportunities · Built for Bharat 🇮🇳</p>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div id="booking-content"></div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="register-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div id="register-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const workers = [
+  {id:1, name:"Ramu Vishwakarma", service:"Plumber", rating:4.8, status:"available", location:"Indore", emoji:"🔧", price:250, phone:"9876543210", jobs:142},
+  {id:2, name:"Suresh Bijlee", service:"Electrician", rating:4.5, status:"available", location:"Bhopal", emoji:"⚡", price:300, phone:"9876543211", jobs:98},
+  {id:3, name:"Mohan Badhhai", service:"Carpenter", rating:4.9, status:"busy", location:"Indore", emoji:"🪚", price:350, phone:"9876543212", jobs:210},
+  {id:4, name:"Kallu Painter", service:"Painter", rating:4.3, status:"available", location:"Ujjain", emoji:"🎨", price:200, phone:"9876543213", jobs:67},
+  {id:5, name:"Dinesh Safai", service:"Cleaner", rating:4.7, status:"available", location:"Jabalpur", emoji:"🧹", price:150, phone:"9876543214", jobs:320},
+  {id:6, name:"Vikram AC", service:"AC Repair", rating:4.6, status:"busy", location:"Bhopal", emoji:"❄️", price:500, phone:"9876543215", jobs:88},
+  {id:7, name:"Pappu Nalkawala", service:"Plumber", rating:4.2, status:"available", location:"Gwalior", emoji:"🚿", price:220, phone:"9876543216", jobs:55},
+  {id:8, name:"Anwar Bijli", service:"Electrician", rating:4.9, status:"available", location:"Indore", emoji:"⚡", price:280, phone:"9876543217", jobs:175},
+  {id:9, name:"Ganesh Mistri", service:"Carpenter", rating:4.4, status:"available", location:"Bhopal", emoji:"🔨", price:320, phone:"9876543218", jobs:112},
+  {id:10, name:"Santosh Rang", service:"Painter", rating:4.6, status:"busy", location:"Ujjain", emoji:"🖌️", price:180, phone:"9876543219", jobs:90},
+];
+
+const categories = [
+  {label:"Plumber", labelHi:"प्लंबर", icon:"🚿"},
+  {label:"Electrician", labelHi:"बिजली मिस्त्री", icon:"⚡"},
+  {label:"Carpenter", labelHi:"बढ़ई", icon:"🪚"},
+  {label:"Painter", labelHi:"रंग वाला", icon:"🎨"},
+  {label:"Cleaner", labelHi:"सफाई", icon:"🧹"},
+  {label:"AC Repair", labelHi:"AC मिस्त्री", icon:"❄️"},
+  {label:"Mason", labelHi:"राज मिस्त्री", icon:"🧱"},
+  {label:"Welder", labelHi:"वेल्डर", icon:"🔥"},
+];
+
+const steps = [
+  {en:["Select City & Service","Choose your location and what you need."], hi:["शहर और सेवा चुनें","अपनी जगह और जरूरत चुनें।"]},
+  {en:["Pick a Worker","See available workers with ratings near you."], hi:["कारीगर चुनें","नजदीकी रेटिंग वाले कारीगर देखें।"]},
+  {en:["Book Instantly","Fill in your details and confirm booking."], hi:["तुरंत बुक करें","जानकारी भरें और बुकिंग कन्फर्म करें।"]},
+  {en:["Worker Arrives","Your skilled worker arrives on time. Done!"], hi:["कारीगर आएगा","आपका कारीगर समय पर आएगा। बस!"]},
+];
+
+// ── STATE ──
+let lang = 'en';
+let activeCategory = '';
+let availFilter = 'all';
+let allWorkers = [...workers];
+
+// Load saved workers
+try {
+  const saved = JSON.parse(localStorage.getItem('kw_workers') || '[]');
+  saved.forEach(w => allWorkers.push(w));
+} catch(e){}
+
+// ── LANGUAGE ──
+function toggleLang() {
+  lang = lang === 'en' ? 'hi' : 'en';
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+  document.body.classList.toggle('hi', lang === 'hi');
+  applyLang();
+  renderAll();
+}
+
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const txt = el.getAttribute('data-' + lang);
+    if(txt) el.innerHTML = txt;
+  });
+}
+
+// ── STARS ──
+function starsHTML(r) {
+  let s = '';
+  for(let i=1;i<=5;i++) s += i <= Math.round(r) ? '★' : '☆';
+  return s;
+}
+
+// ── RENDER CATEGORIES ──
+function renderCategories() {
+  const grid = document.getElementById('categories-grid');
+  grid.innerHTML = categories.map(c => `
+    <div class="cat-card ${activeCategory===c.label?'active':''}" onclick="selectCategory('${c.label}')">
+      <span class="cat-icon">${c.icon}</span>
+      <div class="cat-label">${lang==='hi'?c.labelHi:c.label}</div>
+    </div>
+  `).join('');
+}
+
+function selectCategory(label) {
+  activeCategory = activeCategory === label ? '' : label;
+  document.getElementById('service-select').value = activeCategory;
+  renderCategories();
+  applyFilters();
+}
+
+// ── RENDER WORKERS ──
+function renderWorkers(list) {
+  const grid = document.getElementById('workers-grid');
+  if(!list.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">😕</div><p>${lang==='hi'?'कोई कारीगर नहीं मिला':'No workers found in this area.'}</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(w => `
+    <div class="worker-card">
+      <div class="worker-avatar">
+        ${w.emoji||'👷'}
+        <span class="status-dot ${w.status}"></span>
+      </div>
+      <div class="worker-info">
+        <div class="worker-name">${w.name}</div>
+        <div class="worker-service">${w.service}</div>
+        <div class="worker-meta">
+          <span class="stars">${starsHTML(w.rating)}</span>
+          <span class="rating-val">${w.rating}</span>
+          <span class="location-tag">📍 ${w.location}</span>
+        </div>
+        <div class="worker-price">₹${w.price}/hr · ${w.jobs||0} ${lang==='hi'?'काम पूरे':'jobs done'}</div>
+        <div class="worker-actions">
+          <button class="btn-book" ${w.status==='busy'?'disabled':''} onclick="openBooking(${w.id})">
+            ${w.status==='busy'?(lang==='hi'?'व्यस्त':'Busy'):(lang==='hi'?'बुक करें':'Book Now')}
+          </button>
+          <button class="btn-wa" onclick="waChat('${w.phone}','${w.name}')" title="WhatsApp">💬</button>
+          <button class="btn-call" onclick="callWorker('${w.phone}')" title="Call">📞</button>
+        </div>
+      </div>
+      <span class="status-badge ${w.status}">${w.status==='available'?(lang==='hi'?'उपलब्ध':'Free'):(lang==='hi'?'व्यस्त':'Busy')}</span>
+    </div>
+  `).join('');
+}
+
+// ── RENDER STEPS ──
+function renderSteps() {
+  document.getElementById('steps-list').innerHTML = steps.map((s,i) => {
+    const d = lang==='hi'?s.hi:s.en;
+    return `<div class="step"><div class="step-num">${i+1}</div><div class="step-text"><h4>${d[0]}</h4><p>${d[1]}</p></div></div>`;
+  }).join('');
+}
+
+// ── SECTION TITLE ──
+function updateSectionTitles() {
+  const wt = document.getElementById('workers-title');
+  if(wt) wt.innerHTML = lang==='hi'?'उपलब्ध कारीगर':'Available <span style="color:var(--blue)">Workers</span>';
+  const st = document.querySelector('.section-title');
+  if(st) {
+    const attr = st.getAttribute('data-en');
+    if(attr) st.innerHTML = lang==='hi'?(st.getAttribute('data-hi')||attr):attr;
+  }
+}
+
+// ── FILTERS ──
+function applyFilters() {
+  const loc = document.getElementById('loc-select').value;
+  const svc = document.getElementById('service-select').value;
+  let list = [...allWorkers];
+  if(loc) list = list.filter(w => w.location === loc);
+  if(svc) list = list.filter(w => w.service === svc);
+  if(availFilter === 'available') list = list.filter(w => w.status === 'available');
+  if(availFilter === 'top') list = list.sort((a,b)=>b.rating-a.rating).slice();
+  if(availFilter === 'low') list = list.sort((a,b)=>a.price-b.price).slice();
+  document.getElementById('stat-workers').textContent = allWorkers.length + '+';
+  renderWorkers(list);
+}
+
+function setAvailFilter(el, val) {
+  availFilter = val;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+// ── BOOKING ──
+function openBooking(id) {
+  const w = allWorkers.find(x => x.id === id);
+  if(!w) return;
+  const modal = document.getElementById('booking-modal');
+  const content = document.getElementById('booking-content');
+  content.innerHTML = `
+    <h2>${lang==='hi'?'बुकिंग फॉर्म':'Book Worker'}</h2>
+    <p class="subtitle">${w.emoji} ${w.name} · ${w.service} · ₹${w.price}/hr</p>
+    <div class="form-group">
+      <label>${lang==='hi'?'आपका नाम':'Your Name'} *</label>
+      <input type="text" id="b-name" placeholder="${lang==='hi'?'नाम लिखें':'Enter your name'}" required>
+    </div>
+    <div class="form-group">
+      <label>${lang==='hi'?'मोबाइल नंबर':'Mobile Number'} *</label>
+      <input type="tel" id="b-phone" placeholder="10-digit mobile number" maxlength="10">
+    </div>
+    <div class="form-group">
+      <label>${lang==='hi'?'पता / एरिया':'Address / Area'} *</label>
+      <input type="text" id="b-addr" placeholder="${lang==='hi'?'अपना पता बताएं':'Your area or address'}">
+    </div>
+    <div class="form-group">
+      <label>${lang==='hi'?'कब चाहिए':'When do you need?'}</label>
+      <input type="datetime-local" id="b-time" min="${new Date().toISOString().slice(0,16)}">
+    </div>
+    <div class="form-group">
+      <label>${lang==='hi'?'काम का विवरण (वैकल्पिक)':'Work Description (optional)'}</label>
+      <textarea id="b-desc" placeholder="${lang==='hi'?'क्या काम करना है?':'Describe the work needed...'}"></textarea>
+    </div>
+    <button class="btn-submit" onclick="confirmBooking(${id})">
+      ${lang==='hi'?'✅ बुकिंग कन्फर्म करें':'✅ Confirm Booking'}
+    </button>
+    <button class="btn-close" onclick="closeModals()">${lang==='hi'?'रद्द करें':'Cancel'}</button>
+  `;
+  modal.classList.add('open');
+}
+
+function confirmBooking(id) {
+  const w = allWorkers.find(x => x.id === id);
+  const name = document.getElementById('b-name').value.trim();
+  const phone = document.getElementById('b-phone').value.trim();
+  const addr = document.getElementById('b-addr').value.trim();
+  const time = document.getElementById('b-time').value;
+  const desc = document.getElementById('b-desc').value.trim();
+  if(!name || !phone || !addr) {
+    showToast(lang==='hi'?'कृपया सभी जानकारी भरें':'Please fill all required fields');
+    return;
+  }
+  const waMsg = encodeURIComponent(
+    `*नई बुकिंग / New Booking - KaamWala* 🔧\n\nWorker: ${w.name} (${w.service})\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${addr}\nTime: ${time||'ASAP'}\nWork: ${desc||'Not specified'}\n\n_Booked via KaamWala App_`
+  );
+  const content = document.getElementById('booking-content');
+  content.innerHTML = `
+    <div class="success-box">
+      <div class="success-icon">🎉</div>
+      <h3>${lang==='hi'?'बुकिंग हो गई!':'Booking Confirmed!'}</h3>
+      <p>${lang==='hi'?`${w.name} को आपकी बुकिंग मिल गई। वो जल्द ही संपर्क करेंगे।`:`${w.name} has received your booking and will contact you shortly.`}</p>
+      <p style="margin-top:12px;font-weight:700;">📞 ${w.phone}</p>
+      <a class="wa-btn-big" href="https://wa.me/91${w.phone}?text=${waMsg}" target="_blank">
+        💬 ${lang==='hi'?'WhatsApp पर बात करें':'Chat on WhatsApp'}
+      </a>
+      <button class="btn-close" style="margin-top:12px;" onclick="closeModals()">${lang==='hi'?'बंद करें':'Close'}</button>
+    </div>
+  `;
+  showToast('✅ ' + (lang==='hi'?'बुकिंग कन्फर्म!':'Booking confirmed!'));
+}
+
+// ── REGISTER ──
+function openRegisterModal() {
+  const modal = document.getElementById('register-modal');
+  const content = document.getElementById('register-content');
+  content.innerHTML = `
+    <h2>${lang==='hi'?'कारीगर रजिस्ट्रेशन':'Worker Registration'}</h2>
+    <p class="subtitle">${lang==='hi'?'KaamWala पर रजिस्टर करें – बिल्कुल मुफ्त':'Join KaamWala and get bookings — completely free'}</p>
+    <div class="form-group">
+      <label>${lang==='hi'?'पूरा नाम':'Full Name'} *</label>
+      <input type="text" id="r-name" placeholder="${lang==='hi'?'आपका पूरा नाम':'Your full name'}">
+    </div>
+    <div class="form-group">
+      <label>${lang==='hi'?'मोबाइल नंबर':'Mobile / WhatsApp'} *</label>
+      <input type="tel" id="r-phone" placeholder="10-digit number" maxlength="10">
+    </div>
+    <div class="form-group">
+      <label>${lang==='hi'?'कौन सी सेवा देते हैं':'Your Service'} *</label>
+      <select id="r-service">
+        <option value="">-- ${lang==='hi'?'चुनें':'Select'} --</option>
+        <option value="Plumber">🚿 Plumber</option>
+        <option value="Electrician">⚡ Electrician</option>
+        <option value="Carpenter">🪚 Carpenter</option>
+        <option value="Painter">🎨 Painter</option>
+        <option value="Cleaner">🧹 Cleaner</option>
+        <option value="AC Repair">❄️ AC Repair</option>
+        <option value="Mason">🧱 Mason</option>
+        <option value="Welder">🔥 Welder</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>${lang==='hi'?'आपका शहर':'Your City'} *</label>
+      <select id="r-city">
+        <option value="">-- ${lang==='hi'?'शहर चुनें':'Select City'} --</option>
+        <option value="Indore">Indore</option>
+        <option value="Bhopal">Bhopal</option>
+        <option value="Jabalpur">Jabalpur</option>
+        <option value="Ujjain">Ujjain</option>
+        <option value="Gwalior">Gwalior</option>
+        <option value="Satna">Satna</option>
+        <option Value="Rewa">Rewa</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>${lang==='hi'?'प्रति घंटा रेट (₹)':'Hourly Rate (₹)'}</label>
+      <input type="number" id="r-price" placeholder="e.g. 250" min="50" max="2000">
+    </div>
+    <button class="btn-submit" onclick="submitRegister()">
+      🚀 ${lang==='hi'?'रजिस्टर करें':'Register Now'}
+    </button>
+    <button class="btn-close" onclick="closeModals()">${lang==='hi'?'रद्द करें':'Cancel'}</button>
+  `;
+  modal.classList.add('open');
+}
+
+function submitRegister() {
+  const name = document.getElementById('r-name').value.trim();
+  const phone = document.getElementById('r-phone').value.trim();
+  const service = document.getElementById('r-service').value;
+  const city = document.getElementById('r-city').value;
+  const price = parseInt(document.getElementById('r-price').value) || 200;
+  if(!name||!phone||!service||!city) {
+    showToast(lang==='hi'?'सभी जानकारी भरें':'Fill all required fields'); return;
+  }
+  const emojiMap = {Plumber:'🚿',Electrician:'⚡',Carpenter:'🪚',Painter:'🎨',Cleaner:'🧹','AC Repair':'❄️',Mason:'🧱',Welder:'🔥'};
+  const newWorker = {
+    id: Date.now(), name, service, rating: 5.0, status: 'available',
+    location: city, emoji: emojiMap[service]||'👷', price, phone, jobs: 0
+  };
+  allWorkers.push(newWorker);
+  try {
+    const saved = JSON.parse(localStorage.getItem('kw_workers')||'[]');
+    saved.push(newWorker);
+    localStorage.setItem('kw_workers', JSON.stringify(saved));
+  } catch(e){}
+
+  const content = document.getElementById('register-content');
+  content.innerHTML = `
+    <div class="success-box">
+      <div class="success-icon">🎊</div>
+      <h3>${lang==='hi'?'रजिस्ट्रेशन हो गया!':'You\'re Registered!'}</h3>
+      <p>${lang==='hi'?`${name}, आप KaamWala पर जुड़ गए। ग्राहक अब आपको WhatsApp पर बुक करेंगे।`:`Welcome ${name}! Customers can now find and book you on KaamWala.`}</p>
+      <button class="btn-close" style="margin-top:20px;background:var(--green);color:white;" onclick="closeModals();renderAll();">
+        ${lang==='hi'?'ठीक है ✅':'Done ✅'}
+      </button>
+    </div>
+  `;
+  showToast('🎉 ' + (lang==='hi'?'स्वागत है!':'Welcome to KaamWala!'));
+}
+
+// ── UTILS ──
+function waChat(phone, name) {
+  const msg = encodeURIComponent(`नमस्ते ${name} जी, मैंने KaamWala पर आपको देखा। क्या आप अभी उपलब्ध हैं?`);
+  window.open(`https://wa.me/91${phone}?text=${msg}`, '_blank');
+}
+function callWorker(phone) { window.location.href = `tel:${phone}`; }
+
+function closeModals() {
+  document.getElementById('booking-modal').classList.remove('open');
+  document.getElementById('register-modal').classList.remove('open');
+}
+
+// Close on backdrop click
+['booking-modal','register-modal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function(e){
+    if(e.target === this) closeModals();
+  });
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── SIMULATE AVAILABILITY CHANGES ──
+function simulateAvailability() {
+  setInterval(() => {
+    const idx = Math.floor(Math.random() * allWorkers.length);
+    const was = allWorkers[idx].status;
+    allWorkers[idx].status = was === 'available' ? 'busy' : 'available';
+    applyFilters();
+  }, 12000);
+}
+
+function renderAll() {
+  renderCategories();
+  applyFilters();
+  renderSteps();
+  applyLang();
+}
+
+// ── INIT ──
+renderAll();
+simulateAvailability();
+</script>
+</body>
+</html>
